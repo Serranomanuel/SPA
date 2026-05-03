@@ -1,23 +1,26 @@
 import { routes } from "./routes";
 
-const currentRoute = (path) => {
+const findRoute = (path) => {
   path = path.slice(1);
-  let match;
-  for (const route of routes) {
-    if (route.path === path) {
-      match = route
-    }
-  }
+  // Buscamos en las rutas una conicidencia por el path
+  let match = routes.find(r => r.path === path) || "#/404";
+  // Retornamos la coincidencia
   return match;
 }
 
 const render = () => {
   const path = window.location.hash || "/#";
-  let ruta = currentRoute(path)
+  console.log(path);
+
+  let ruta = findRoute(path)
   const container = document.querySelector('#app');
+  // Cargamos la vista
   let html = ruta.view();
-  ruta.init()
+  // Agregamos la vista al DOM
   container.innerHTML = html;
+  if (ruta) {
+    ruta.init()
+  }
 }
 
 export const initRouter = () => {

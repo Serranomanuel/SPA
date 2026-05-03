@@ -1,4 +1,4 @@
-export const primera = () => {
+export const home = () => {
   return `<table border="1">
   <!-- Fila de encabezado -->
   <tr>

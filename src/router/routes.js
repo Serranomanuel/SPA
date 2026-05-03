@@ -1,23 +1,41 @@
-import { primeraControlador } from '../primeraControlador';
-import { segundaControlador } from '../segundaControlador';
 
-import { primera } from '../primera'
-import { segunda } from '../segunda'
-
+import { error404 } from '../modules/errors/error404';
+import { home, homeController } from '../modules/home'
+import {
+  users,
+  listUsers,
+  userEdit,
+  usersController,
+  listUsersController,
+  userEditController
+} from '../modules/users'
 
 export const routes = [
   {
     path: "#",
-
   },
   {
-    path: "primera",
-    view: primera,
-    init: primeraControlador
+    path: "#/404",
+    view: error404
   },
   {
-    path: "segunda",
-    view: segunda,
-    init: segundaControlador
+    path: "home",
+    view: home,
+    init: homeController
+  },
+  {
+    path: "users",
+    view: users,
+    init: usersController
+  },
+  {
+    path: "users-lista",
+    view: listUsers,
+    init: listUsersController
+  },
+  {
+    path: "users/edit/:id",
+    view: userEdit,
+    init: userEditController
   }
 ];

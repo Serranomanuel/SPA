@@ -1,4 +1,4 @@
-import { routes } from "./routes";
+import { routes } from "./routes.js";
 
 const findRoute = (path) => {
   path = path.slice(1);
@@ -8,7 +8,7 @@ const findRoute = (path) => {
   return match;
 }
 
-const render = () => {
+const render = async () => {
   const path = window.location.hash || "/#";
   console.log(path);
 

@@ -1,3 +1,2 @@
-
-export { home } from './home.js';
-export { homeControlador } from './homeControlador.js';
+export * from './home.js';
+export * from './homeController.js';

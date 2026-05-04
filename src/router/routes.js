@@ -1,45 +1,41 @@
-import { homeControlador, home } from '../modules/home/index.js';
-import { 
-  usersControlador, 
-  users, 
-  editUser, 
-  editUserControlador, 
-  deleteUser, 
-  deleteUserControlador, 
-  listUser, 
-  listUserControlador
-} from '../modules/users/index.js';
 
+import { error404 } from '../modules/errors/error404';
+import { home, homeController } from '../modules/home'
+import {
+  users,
+  listUsers,
+  userEdit,
+  usersController,
+  listUsersController,
+  userEditController
+} from '../modules/users'
 
 export const routes = [
   {
     path: "#",
-    view: home,
-    init: homeControlador
+  },
+  {
+    path: "#/404",
+    view: error404
   },
   {
     path: "home",
     view: home,
-    init: homeControlador
+    init: homeController
   },
   {
     path: "users",
     view: users,
-    init: usersControlador
+    init: usersController
   },
   {
-    path: "listUser",
-    view: listUser,
-    init: listUserControlador
+    path: "users-lista",
+    view: listUsers,
+    init: listUsersController
   },
   {
-    path: "editUser",
-    view: editUser,
-    init: editUserControlador
-  },
-  {
-    path: "deleteUser",
-    view: deleteUser,
-    init: deleteUserControlador
+    path: "users/edit/:id",
+    view: userEdit,
+    init: userEditController
   }
 ];

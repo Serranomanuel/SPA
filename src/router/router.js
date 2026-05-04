@@ -1,28 +1,25 @@
 import { routes } from "./routes.js";
 
-const currentRoute = (path) => {
+const findRoute = (path) => {
   path = path.slice(1);
-  let match;
-  for (const route of routes) {
-    if (route.path === path) {
-      match = route
-    }
-  }
+  // Buscamos en las rutas una conicidencia por el path
+  let match = routes.find(r => r.path === path) || "#/404";
+  // Retornamos la coincidencia
   return match;
 }
 
 const render = async () => {
   const path = window.location.hash || "/#";
-  let ruta = currentRoute(path);
+  console.log(path);
+
+  let ruta = findRoute(path)
   const container = document.querySelector('#app');
-  let html = await ruta.view();
-  
-  // 1. PRIMERO inyecta el HTML en la pantalla
+  // Cargamos la vista
+  let html = ruta.view();
+  // Agregamos la vista al DOM
   container.innerHTML = html;
-  
-  // 2. LUEGO ejecuta el controlador para que ya pueda encontrar el formulario
   if (ruta) {
-    ruta.init();
+    ruta.init()
   }
 }
 

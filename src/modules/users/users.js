@@ -1,14 +1,7 @@
-import { formulario } from '../../components/formulario.js';
-
+import { formulario } from '../../components/formulario'
 export const users = () => {
-  return `
-    <div>
-      <h1>Crear Nuevo Usuario</h1>
-      <div id="container-formulario">
-        ${formulario("")} 
-      </div>
-      <br>
-      <button onclick="window.location.hash = '#listUser'">Ver Lista de Usuarios</button>
-    </div>
-  `;
-};
+  return `<div>
+  <h1> El formulario </h1>
+  ${formulario()}
+  </div>`;
+}

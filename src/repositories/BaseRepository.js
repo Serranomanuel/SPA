@@ -14,7 +14,8 @@ export const createRepository = (resource) => {
 
     /** Listar por identificador */
     getById: async (id) => {
-
+      const response = await fetch(`${endpoint}/${id}`);
+      return await response.json();
     },
 
     /* Crear un registros registro */

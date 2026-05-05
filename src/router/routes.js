@@ -19,23 +19,25 @@ export const routes = [
     view: error404
   },
   {
-    path: "home",
+    path: "#/home",
     view: home,
     init: homeController
   },
   {
-    path: "users",
+    path: "#/users",
     view: users,
     init: usersController
   },
   {
-    path: "users-lista",
+    path: "#/users-lista",
     view: listUsers,
     init: listUsersController
   },
   {
-    path: "users/edit/:id",
+    path: "#/users/edit/:id",
     view: userEdit,
     init: userEditController
+
+    
   }
 ];

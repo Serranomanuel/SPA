@@ -1,3 +1,7 @@
 export const userEdit = () => {
-  return `html`
+  return `
+  <div>
+    <h1>Hola editar</h1>
+  </div>
+  `
 }
